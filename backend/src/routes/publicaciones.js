@@ -1,67 +1,123 @@
 const router = require('express').Router();
 const pool = require('../db');
+const { ErrorNegocio, idDe } = require('../errores');
+const usuarioActual = require('../middleware/usuarioActual');
 
-// Listar publicaciones
+const MODALIDADES = ['DONACION', 'INTERCAMBIO'];
+const vacio = (v) => String(v ?? '').trim() === '';
+
+function validarDatos({ titulo, descripcion, categoria, modalidad }) {
+  if (vacio(titulo) || vacio(descripcion) || vacio(categoria) || vacio(modalidad)) {
+    throw new ErrorNegocio(400, 'Título, descripción, categoría y modalidad son obligatorios');
+  }
+  if (!MODALIDADES.includes(modalidad)) {
+    throw new ErrorNegocio(400, 'La modalidad debe ser DONACION o INTERCAMBIO');
+  }
+}
+
+async function obtenerPublicacion(id) {
+  const r = await pool.query('select * from publicacion where id = $1', [id]);
+  if (r.rows.length === 0) throw new ErrorNegocio(404, 'Publicación no encontrada');
+  return r.rows[0];
+}
+
+const SELECT_CON_PROPIETARIO = `
+  select p.*, u.nombre as propietario
+  from publicacion p join usuario u on u.id = p.usuario_id`;
+
+// Listar (opcional ?estado=DISPONIBLE)
 router.get('/', async (req, res, next) => {
   try {
+    const params = [];
+    let where = '';
+    if (req.query.estado) {
+      params.push(req.query.estado);
+      where = 'where p.estado = $1';
+    }
     const r = await pool.query(
-      `select p.*, u.nombre as propietario
-       from publicacion p
-       join usuario u on u.id = p.usuario_id
-       order by p.fecha_publicacion desc`
-    );
+      `${SELECT_CON_PROPIETARIO} ${where} order by p.fecha_publicacion desc`, params);
     res.json(r.rows);
   } catch (err) { next(err); }
 });
 
-// Ver una publicación
+// Mis publicaciones (va antes de /:id)
+router.get('/mias', usuarioActual, async (req, res, next) => {
+  try {
+    const r = await pool.query(
+      `${SELECT_CON_PROPIETARIO} where p.usuario_id = $1 order by p.fecha_publicacion desc`,
+      [req.usuario.id]);
+    res.json(r.rows);
+  } catch (err) { next(err); }
+});
+
+// Ver una
 router.get('/:id', async (req, res, next) => {
   try {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id)) {
-      return res.status(400).json({ error: 'El id debe ser un número' });
-    }
-    const r = await pool.query(
-      `select p.*, u.nombre as propietario
-       from publicacion p
-       join usuario u on u.id = p.usuario_id
-       where p.id = $1`,
-      [id]
-    );
-    if (r.rows.length === 0) {
-      return res.status(404).json({ error: 'Publicación no encontrada' });
-    }
+    const id = idDe(req.params.id);
+    const r = await pool.query(`${SELECT_CON_PROPIETARIO} where p.id = $1`, [id]);
+    if (r.rows.length === 0) throw new ErrorNegocio(404, 'Publicación no encontrada');
     res.json(r.rows[0]);
   } catch (err) { next(err); }
 });
 
-// Crear publicación
-// OJO: usuarioId viene del body SOLO de forma temporal.
-// En la etapa de login lo reemplazaremos por el usuario autenticado (RN01).
-router.post('/', async (req, res, next) => {
+// Crear (RN01: solo autenticados; RN02: el dueño es quien la crea)
+router.post('/', usuarioActual, async (req, res, next) => {
   try {
-    const { titulo, descripcion, categoria, modalidad, usuarioId } = req.body;
-
-    if (!titulo || !descripcion || !categoria || !modalidad || !usuarioId) {
-      return res.status(400).json({ error: 'Todos los campos son obligatorios' });
-    }
-    if (!['DONACION', 'INTERCAMBIO'].includes(modalidad)) {
-      return res.status(400).json({ error: 'La modalidad debe ser DONACION o INTERCAMBIO' });
-    }
-
+    validarDatos(req.body);
+    const { titulo, descripcion, categoria, modalidad } = req.body;
     const r = await pool.query(
       `insert into publicacion (titulo, descripcion, categoria, modalidad, usuario_id)
-       values ($1, $2, $3, $4, $5)
-       returning *`,
-      [titulo, descripcion, categoria, modalidad, usuarioId]
-    );
+       values ($1, $2, $3, $4, $5) returning *`,
+      [titulo.trim(), descripcion.trim(), categoria.trim(), modalidad, req.usuario.id]);
     res.status(201).json(r.rows[0]);
-  } catch (err) {
-    if (err.code === '23503') {
-      return res.status(404).json({ error: 'El usuario indicado no existe' });
+  } catch (err) { next(err); }
+});
+
+// Editar: solo el propietario y solo si está DISPONIBLE.
+// El estado NUNCA se toma del body (RN13).
+router.put('/:id', usuarioActual, async (req, res, next) => {
+  try {
+    const id = idDe(req.params.id);
+    validarDatos(req.body);
+    const p = await obtenerPublicacion(id);
+    if (p.usuario_id !== req.usuario.id) {
+      throw new ErrorNegocio(403, 'Solo el propietario puede modificar su publicación');
     }
-    next(err);
-  }
+    if (p.estado !== 'DISPONIBLE') {
+      throw new ErrorNegocio(409, `No se puede editar una publicación en estado ${p.estado}`);
+    }
+    const { titulo, descripcion, categoria, modalidad } = req.body;
+    const r = await pool.query(
+      `update publicacion set titulo = $1, descripcion = $2, categoria = $3, modalidad = $4
+       where id = $5 returning *`,
+      [titulo.trim(), descripcion.trim(), categoria.trim(), modalidad, id]);
+    res.json(r.rows[0]);
+  } catch (err) { next(err); }
+});
+
+// "Eliminar" = cancelar (borrado lógico, RN17). Solo DISPONIBLE.
+router.delete('/:id', usuarioActual, async (req, res, next) => {
+  try {
+    const id = idDe(req.params.id);
+    const cancelada = await pool.transaccion(async (db) => {
+      const r = await db.query('select * from publicacion where id = $1 for update', [id]);
+      const p = r.rows[0];
+      if (!p) throw new ErrorNegocio(404, 'Publicación no encontrada');
+      if (p.usuario_id !== req.usuario.id) {
+        throw new ErrorNegocio(403, 'Solo el propietario puede cancelar su publicación');
+      }
+      if (p.estado !== 'DISPONIBLE') {
+        throw new ErrorNegocio(409, `Solo se puede cancelar una publicación DISPONIBLE (estado actual: ${p.estado})`);
+      }
+      await db.query(
+        `update solicitud set estado = 'RECHAZADA'
+         where publicacion_id = $1 and estado = 'PENDIENTE'`, [id]);
+      const u = await db.query(
+        `update publicacion set estado = 'CANCELADA' where id = $1 returning *`, [id]);
+      return u.rows[0];
+    });
+    res.json(cancelada);
+  } catch (err) { next(err); }
 });
 
 module.exports = router;
