@@ -11,6 +11,7 @@ module.exports = async function usuarioActual(req, res, next) {
 
     let payload;
     try {
+      console.log('Authorization recibido:', req.header('Authorization'));
       payload = jwt.verify(token, process.env.JWT_SECRET);
     } catch {
       return res.status(401).json({ error: 'Sesión inválida o expirada. Inicia sesión nuevamente' });

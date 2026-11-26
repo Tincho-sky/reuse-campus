@@ -37,7 +37,7 @@ export class RegistroComponent {
     this.exito.set('');
     this.api.registrar({ nombre: this.nombre, correo: this.correo, password: this.password })
       .subscribe({
-        next: u => this.exito.set(`Cuenta creada. Tu ID de usuario es ${u.id}.`),
+        next: () => this.exito.set('Cuenta creada. Ya puedes iniciar sesión.'),
         error: err => this.error.set(mensajeDeError(err))
       });
   }

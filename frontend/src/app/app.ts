@@ -1,5 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { Component, signal, inject } from '@angular/core';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
+import { SesionService } from './sesion.service';
+
 
 @Component({
   imports: [RouterOutlet, RouterLink],
@@ -9,4 +11,11 @@ import { RouterOutlet, RouterLink } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('frontend');
+    sesion = inject(SesionService);
+  private router = inject(Router);
+
+  salir() {
+    this.sesion.cerrar();
+    this.router.navigate(['/login']);
+  }
 }

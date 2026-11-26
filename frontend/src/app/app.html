@@ -1,8 +1,22 @@
 <header class="menu">
   <strong>ReUse Campus</strong>
   <a routerLink="/publicaciones">Publicaciones</a>
-  <a routerLink="/publicaciones/nueva">Publicar</a>
-  <a routerLink="/registro">Registrarse</a>
+  @if (sesion.estaLogueado()) {
+    <a routerLink="/publicaciones/nueva">Publicar</a>
+    <a routerLink="/mis-publicaciones">Mis publicaciones</a>
+    <a routerLink="/mis-solicitudes">Mis solicitudes</a>
+    <a routerLink="/mis-entregas">Mis entregas</a>
+    @if (sesion.esAdmin()) {
+      <a routerLink="/admin/usuarios">Usuarios</a>
+    }
+    <span class="espacio"></span>
+    <span>{{ sesion.usuario()?.nombre }} ({{ sesion.usuario()?.rol }})</span>
+    <button class="secundario" (click)="salir()">Salir</button>
+  } @else {
+    <span class="espacio"></span>
+    <a routerLink="/login">Ingresar</a>
+    <a routerLink="/registro">Registrarse</a>
+  }
 </header>
 <main class="contenido">
   <router-outlet />
