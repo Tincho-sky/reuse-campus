@@ -1,16 +1,24 @@
+const jwt = require('jsonwebtoken');
 const pool = require('../db');
 
-// TEMPORAL: lee el ID desde un encabezado. NO es seguro.
-// En la etapa de login se reemplaza por verificación de token.
+// Verifica el token del encabezado "Authorization: Bearer <token>"
 module.exports = async function usuarioActual(req, res, next) {
   try {
-    const id = Number(req.header('x-usuario-id'));
-    if (!Number.isInteger(id) || id <= 0) {
-      return res.status(401).json({ error: 'Debes identificarte para realizar esta operación' });
+    const [tipo, token] = (req.header('Authorization') || '').split(' ');
+    if (tipo !== 'Bearer' || !token) {
+      return res.status(401).json({ error: 'Debes iniciar sesión para realizar esta operación' });
     }
+
+    let payload;
+    try {
+      payload = jwt.verify(token, process.env.JWT_SECRET);
+    } catch {
+      return res.status(401).json({ error: 'Sesión inválida o expirada. Inicia sesión nuevamente' });
+    }
+
+    // Se consulta la BD en cada petición: si el admin desactiva a alguien, deja de funcionar al instante
     const r = await pool.query(
-      'select id, nombre, correo, rol, estado from usuario where id = $1', [id]
-    );
+      'select id, nombre, correo, rol, estado from usuario where id = $1', [payload.id]);
     if (r.rows.length === 0) {
       return res.status(401).json({ error: 'Usuario no válido' });
     }

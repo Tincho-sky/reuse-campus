@@ -103,8 +103,8 @@ router.delete('/:id', usuarioActual, async (req, res, next) => {
       const r = await db.query('select * from publicacion where id = $1 for update', [id]);
       const p = r.rows[0];
       if (!p) throw new ErrorNegocio(404, 'Publicación no encontrada');
-      if (p.usuario_id !== req.usuario.id) {
-        throw new ErrorNegocio(403, 'Solo el propietario puede cancelar su publicación');
+            if (p.usuario_id !== req.usuario.id && req.usuario.rol !== 'ADMINISTRADOR') {
+        throw new ErrorNegocio(403, 'Solo el propietario o un administrador puede cancelar la publicación');
       }
       if (p.estado !== 'DISPONIBLE') {
         throw new ErrorNegocio(409, `Solo se puede cancelar una publicación DISPONIBLE (estado actual: ${p.estado})`);
