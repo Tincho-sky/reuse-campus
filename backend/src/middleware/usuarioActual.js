@@ -1,3 +1,8 @@
+/**
+ * Middleware de autenticación JWT.
+ * Verifica el token "Bearer" y consulta al usuario en BD en cada petición para
+ * confirmar que exista y siga ACTIVO, cargando sus datos en req.usuario.
+ */
 const jwt = require('jsonwebtoken');
 const pool = require('../db');
 

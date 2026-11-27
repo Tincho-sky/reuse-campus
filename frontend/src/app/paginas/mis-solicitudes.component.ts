@@ -1,3 +1,7 @@
+/**
+ * Vista de solicitudes enviadas por el usuario actual (/mis-solicitudes).
+ * Muestra su estado y permite cancelar aquellas que sigan PENDIENTES.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ApiService } from '../api.service';
 import { Solicitud } from '../modelos';

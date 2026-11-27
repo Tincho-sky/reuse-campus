@@ -1,3 +1,8 @@
+/**
+ * Punto de entrada del servidor Express (API REST en http://localhost:3000/api).
+ * Configura CORS para Angular, parseo JSON, montaje de rutas (/usuarios,
+ * /publicaciones, /solicitudes, /entregas), respuesta 404 y manejo central de errores.
+ */
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');

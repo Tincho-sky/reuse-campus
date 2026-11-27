@@ -1,3 +1,10 @@
+-- =============================================================================
+-- Esquema de base de datos PostgreSQL (Supabase) para ReUse Campus.
+-- Define las tablas usuario, publicacion, solicitud y entrega, sus estados
+-- permitidos (CHECK) y dos índices únicos parciales que garantizan a nivel
+-- de BD una solicitud pendiente por usuario/publicación y una aceptada por publicación.
+-- =============================================================================
+
 -- USUARIO
 create table usuario (
   id bigint generated always as identity primary key,

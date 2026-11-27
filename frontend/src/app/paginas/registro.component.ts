@@ -1,3 +1,7 @@
+/**
+ * Página de registro de nuevos usuarios (/registro).
+ * Valida el formulario (contraseña mínimo 6 caracteres) y crea la cuenta en la API.
+ */
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../api.service';

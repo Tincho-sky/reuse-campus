@@ -1,3 +1,7 @@
+/**
+ * Servicio centralizado de comunicación HTTP con la API REST (http://localhost:3000/api).
+ * Agrupa todos los endpoints de usuarios, publicaciones, solicitudes y entregas.
+ */
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Entrega, LoginRespuesta, Publicacion, Solicitud, Usuario } from './modelos';

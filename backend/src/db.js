@@ -1,3 +1,8 @@
+/**
+ * Conexión a PostgreSQL (Supabase) mediante Pool y helper de transacciones.
+ * Convierte los bigint de PostgreSQL a números JS y expone pool.transaccion(fn)
+ * para ejecutar operaciones críticas en bloque todo-o-nada (BEGIN / COMMIT / ROLLBACK).
+ */
 require('dotenv').config();
 const { Pool, types } = require('pg');
 

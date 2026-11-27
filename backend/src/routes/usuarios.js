@@ -1,3 +1,8 @@
+/**
+ * Rutas de usuarios y autenticación (/api/usuarios).
+ * Incluye registro (bcrypt), login (JWT de 8h), perfil propio (/me) y gestión
+ * de estado ACTIVO/INACTIVO exclusiva para ADMINISTRADOR.
+ */
 const router = require('express').Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');

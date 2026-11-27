@@ -1,3 +1,8 @@
+/**
+ * Prueba automática de extremo a extremo (npm test) contra la API real.
+ * Crea 3 usuarios y verifica el flujo completo (publicar -> solicitar -> aceptar -> entregar),
+ * además de las reglas de negocio RN01-RN18 y códigos de error HTTP.
+ */
 // Prueba automática del flujo completo. Requiere el servidor encendido.
 const BASE = process.env.API || 'http://localhost:3000/api';
 const sufijo = Date.now();

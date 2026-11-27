@@ -1,3 +1,8 @@
+/**
+ * Página del catálogo público de publicaciones (/publicaciones).
+ * Lista los artículos publicados y permite a usuarios logueados enviar solicitudes
+ * en publicaciones DISPONIBLES que no sean propias.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../api.service';

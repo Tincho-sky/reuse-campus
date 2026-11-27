@@ -1,3 +1,8 @@
+/**
+ * Rutas de solicitudes (/api/solicitudes).
+ * Gestiona creación, listado, edición de mensaje, rechazo, cancelación y la
+ * aceptación en transacción (PATCH /:id/aceptar: reserva publicación y crea entrega).
+ */
 const router = require('express').Router();
 const pool = require('../db');
 const { ErrorNegocio, idDe } = require('../errores');

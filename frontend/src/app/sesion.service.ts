@@ -1,3 +1,7 @@
+/**
+ * Servicio global de sesión reactiva (Angular Signals + localStorage).
+ * Expone usuario, estaLogueado, esAdmin y el token JWT; persiste e invalida la sesión.
+ */
 import { Injectable, computed, signal } from '@angular/core';
 import { Usuario } from './modelos';
 

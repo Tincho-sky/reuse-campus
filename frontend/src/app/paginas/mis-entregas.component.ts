@@ -1,3 +1,7 @@
+/**
+ * Vista de entregas e intercambios en los que participa el usuario (/mis-entregas).
+ * Muestra el estado y permite al propietario confirmar la entrega (pasa a COMPLETADA).
+ */
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ApiService } from '../api.service';

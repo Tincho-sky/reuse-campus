@@ -1,3 +1,7 @@
+/**
+ * Panel exclusivo para administradores (/admin/usuarios).
+ * Lista todos los usuarios registrados y permite activar o desactivar cuentas.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ApiService } from '../api.service';
 import { SesionService } from '../sesion.service';

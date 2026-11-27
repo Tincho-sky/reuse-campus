@@ -1,3 +1,7 @@
+/**
+ * Componente raíz (App) que envuelve toda la aplicación.
+ * Conecta SesionService con la barra de navegación y gestiona salir() para cerrar sesión.
+ */
 import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { SesionService } from './sesion.service';

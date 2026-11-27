@@ -1,3 +1,7 @@
+/**
+ * Formulario dual para crear o editar una publicación (/publicaciones/nueva y /publicaciones/:id/editar).
+ * Si detecta :id en la ruta, precarga la publicación existente para editarla.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';

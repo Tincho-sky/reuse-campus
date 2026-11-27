@@ -1,3 +1,7 @@
+/**
+ * Interfaces TypeScript que tipan los datos intercambiados con la API:
+ * Usuario, Publicacion, Solicitud, Entrega y LoginRespuesta.
+ */
 export interface Usuario {
   id: number;
   nombre: string;

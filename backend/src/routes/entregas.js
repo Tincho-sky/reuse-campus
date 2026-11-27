@@ -1,3 +1,8 @@
+/**
+ * Rutas de entregas (/api/entregas).
+ * Lista entregas donde el usuario participa (propietario o receptor) y permite al
+ * propietario confirmar la entrega (pasa entrega a COMPLETADA y publicación a ENTREGADA).
+ */
 const router = require('express').Router();
 const pool = require('../db');
 const { ErrorNegocio, idDe } = require('../errores');

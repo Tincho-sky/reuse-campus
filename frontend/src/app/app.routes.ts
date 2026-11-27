@@ -1,3 +1,7 @@
+/**
+ * Definición de rutas de navegación de la aplicación.
+ * Protege las vistas privadas con soloLogueados y la administración con soloAdmin.
+ */
 import { Routes } from '@angular/router';
 import { soloAdmin, soloLogueados } from './guards';
 import { LoginComponent } from './paginas/login.component';

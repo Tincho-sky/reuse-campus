@@ -1,3 +1,7 @@
+/**
+ * Página de inicio de sesión (/login).
+ * Autentica credenciales contra la API, guarda token/usuario en SesionService y redirige.
+ */
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';

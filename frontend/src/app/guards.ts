@@ -1,3 +1,7 @@
+/**
+ * Guards funcionales de protección de rutas en Angular.
+ * soloLogueados exige sesión activa; soloAdmin restringe el acceso al rol ADMINISTRADOR.
+ */
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { SesionService } from './sesion.service';

@@ -1,3 +1,8 @@
+/**
+ * Interceptor HTTP funcional de autenticación.
+ * Adjunta el header "Authorization: Bearer <token>" en cada petición y cierra
+ * la sesión automáticamente redirigiendo a /login si el servidor devuelve 401.
+ */
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';

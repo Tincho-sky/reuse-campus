@@ -1,3 +1,7 @@
+/**
+ * Utilidades de validación y errores de negocio del backend.
+ * Define ErrorNegocio (status HTTP + mensaje) y idDe() para validar IDs enteros positivos.
+ */
 class ErrorNegocio extends Error {
   constructor(status, mensaje) {
     super(mensaje);

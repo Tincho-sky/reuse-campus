@@ -1,3 +1,8 @@
+/**
+ * Panel del propietario para gestionar sus publicaciones (/mis-publicaciones).
+ * Permite editar o cancelar publicaciones DISPONIBLES y revisar las solicitudes
+ * recibidas para aceptarlas (iniciando la entrega) o rechazarlas.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../api.service';

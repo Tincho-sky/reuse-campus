@@ -1,3 +1,8 @@
+/**
+ * Rutas de publicaciones (/api/publicaciones).
+ * Permite listar, ver detalle, crear, editar (solo propietario y DISPONIBLE)
+ * y cancelar lógicamente (rechazando solicitudes pendientes en transacción).
+ */
 const router = require('express').Router();
 const pool = require('../db');
 const { ErrorNegocio, idDe } = require('../errores');
