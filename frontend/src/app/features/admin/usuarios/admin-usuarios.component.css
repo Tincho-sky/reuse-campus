@@ -1,0 +1,13 @@
+/* Estilos específicos de la tabla de administración de usuarios. */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: .5rem;
+  border-bottom: 1px solid #dde3e0;
+}

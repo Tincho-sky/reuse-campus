@@ -14,7 +14,7 @@ Proyecto de la **Evaluación Integradora del Electivo Angular**, Ingeniería en 
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | Angular (componentes standalone, signals, `HttpClient`, interceptor y guards funcionales, formularios con `FormsModule`) |
+| Frontend | Angular (componentes standalone separados en `.ts`/`.html`/`.css`, signals, `HttpClient`, interceptor y guards funcionales, carga diferida con `loadComponent`, formularios con `FormsModule`) |
 | Backend | Node.js + Express (API REST) |
 | Base de datos | Supabase (PostgreSQL), accedida desde el backend con el paquete `pg` |
 | Autenticación | JSON Web Tokens (`jsonwebtoken`) y contraseñas cifradas con `bcryptjs` |
@@ -127,14 +127,26 @@ reuse-campus/
 │       └── flujo.js               Prueba automática del flujo y de las reglas
 └── frontend/
     └── src/app/
-        ├── modelos.ts             Interfaces de los datos
-        ├── api.service.ts         Todas las llamadas HTTP a la API
-        ├── sesion.service.ts      Estado de la sesión (signals + localStorage)
-        ├── auth.interceptor.ts    Agrega el token a cada petición
-        ├── guards.ts              Protección de rutas (logueado / admin)
-        ├── mensaje-error.ts       Traduce errores HTTP a mensajes legibles
-        ├── app.routes.ts          Rutas de la aplicación
-        └── paginas/               Login, registro, publicaciones, solicitudes, entregas y administración
+        ├── core/
+        │   ├── models/            Interfaces del dominio (usuario, publicación, solicitud, entrega)
+        │   ├── services/
+        │   │   ├── api.service.ts     Todas las llamadas HTTP a la API
+        │   │   └── sesion.service.ts  Estado de la sesión (signals + localStorage)
+        │   ├── interceptors/
+        │   │   └── auth.interceptor.ts Agrega el token a cada petición
+        │   └── guards/            Protección de rutas (auth.guard.ts / admin.guard.ts)
+        ├── shared/
+        │   └── utils/
+        │       └── mensaje-error.ts   Traduce errores HTTP a mensajes legibles
+        ├── features/              Vistas por dominio (cada una separada en .ts, .html y .css):
+        │   ├── auth/              Login y registro
+        │   ├── publicaciones/     Catálogo público, formulario crear/editar y mis publicaciones
+        │   ├── solicitudes/       Mis solicitudes
+        │   ├── entregas/          Mis entregas
+        │   └── admin/             Administración de usuarios
+        ├── app.ts / .html / .css  Shell principal y barra de navegación
+        ├── app.config.ts          Proveedores globales (router + HttpClient + interceptor)
+        └── app.routes.ts          Rutas con carga diferida (loadComponent) y guards
 ```
 
 ## Modelo de datos

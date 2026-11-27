@@ -1,0 +1,33 @@
+/* Estilos propios del shell raíz: barra de navegación (.menu) y contenedor principal (.contenido). */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding: .8rem 1.5rem;
+  background: #1b5e4a;
+  color: #fff;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu .espacio {
+  flex: 1;
+}
+
+.menu button.secundario {
+  padding: .3rem .7rem;
+}
+
+.contenido {
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}

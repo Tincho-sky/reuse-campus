@@ -1,0 +1,13 @@
+<!-- Formulario de inicio de sesión y enlace a registro. -->
+<h2>Iniciar sesión</h2>
+<form #f="ngForm" (ngSubmit)="enviar()">
+  <label>Correo
+    <input name="correo" type="email" [(ngModel)]="correo" required>
+  </label>
+  <label>Contraseña
+    <input name="password" type="password" [(ngModel)]="password" required>
+  </label>
+  <button type="submit" [disabled]="f.invalid">Ingresar</button>
+</form>
+@if (error()) { <p class="error">{{ error() }}</p> }
+<p>¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>

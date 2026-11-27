@@ -5,34 +5,14 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ApiService } from '../api.service';
-import { mensajeDeError } from '../mensaje-error';
+import { ApiService } from '../../../core/services/api.service';
+import { mensajeDeError } from '../../../shared/utils/mensaje-error';
 
 @Component({
   selector: 'app-publicacion-nueva',
   imports: [FormsModule],
-  template: `
-    <h2>{{ id ? 'Editar publicación' : 'Nueva publicación' }}</h2>
-    <form #f="ngForm" (ngSubmit)="enviar()">
-      <label>Título
-        <input name="titulo" [(ngModel)]="titulo" required>
-      </label>
-      <label>Descripción
-        <textarea name="descripcion" [(ngModel)]="descripcion" required></textarea>
-      </label>
-      <label>Categoría
-        <input name="categoria" [(ngModel)]="categoria" required>
-      </label>
-      <label>Modalidad
-        <select name="modalidad" [(ngModel)]="modalidad" required>
-          <option value="DONACION">Donación</option>
-          <option value="INTERCAMBIO">Intercambio</option>
-        </select>
-      </label>
-      <button type="submit" [disabled]="f.invalid">{{ id ? 'Guardar cambios' : 'Publicar' }}</button>
-    </form>
-    @if (error()) { <p class="error">{{ error() }}</p> }
-  `
+  templateUrl: './publicacion-nueva.component.html',
+  styleUrl: './publicacion-nueva.component.css',
 })
 export class PublicacionNuevaComponent implements OnInit {
   private api = inject(ApiService);
@@ -56,7 +36,7 @@ export class PublicacionNuevaComponent implements OnInit {
           this.categoria.set(p.categoria);
           this.modalidad.set(p.modalidad);
         },
-        error: (err) => this.error.set(mensajeDeError(err))
+        error: (err) => this.error.set(mensajeDeError(err)),
       });
     }
   }
@@ -67,14 +47,14 @@ export class PublicacionNuevaComponent implements OnInit {
       titulo: this.titulo(),
       descripcion: this.descripcion(),
       categoria: this.categoria(),
-      modalidad: this.modalidad()
+      modalidad: this.modalidad(),
     };
     const peticion = this.id
       ? this.api.editarPublicacion(this.id, datos)
       : this.api.crearPublicacion(datos);
     peticion.subscribe({
       next: () => this.router.navigate([this.id ? '/mis-publicaciones' : '/publicaciones']),
-      error: (err) => this.error.set(mensajeDeError(err))
+      error: (err) => this.error.set(mensajeDeError(err)),
     });
   }
 }

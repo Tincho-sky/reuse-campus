@@ -1,0 +1,21 @@
+<!-- Catálogo público de publicaciones con envío de solicitudes para usuarios autenticados. -->
+<h2>Publicaciones</h2>
+@if (aviso()) { <p class="exito">{{ aviso() }}</p> }
+@if (error()) { <p class="error">{{ error() }}</p> }
+@if (cargando()) { <p>Cargando...</p> }
+@for (p of publicaciones(); track p.id) {
+  <article class="tarjeta">
+    <span class="estado">{{ p.estado }}</span>
+    <h3>{{ p.titulo }}</h3>
+    <p>{{ p.descripcion }}</p>
+    <small>{{ p.categoria }} · {{ p.modalidad }} · Publicado por {{ p.propietario }}</small>
+    @if (sesion.estaLogueado() && p.estado === 'DISPONIBLE' && p.usuario_id !== sesion.usuario()?.id) {
+      <div class="fila">
+        <input placeholder="Mensaje para el propietario (opcional)" [(ngModel)]="mensajes[p.id]">
+        <button (click)="solicitar(p.id)">Solicitar</button>
+      </div>
+    }
+  </article>
+} @empty {
+  @if (!cargando() && !error()) { <p>Aún no hay publicaciones.</p> }
+}

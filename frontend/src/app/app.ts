@@ -4,8 +4,7 @@
  */
 import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, Router } from '@angular/router';
-import { SesionService } from './sesion.service';
-
+import { SesionService } from './core/services/sesion.service';
 
 @Component({
   imports: [RouterOutlet, RouterLink],
@@ -15,7 +14,7 @@ import { SesionService } from './sesion.service';
 })
 export class App {
   protected readonly title = signal('frontend');
-    sesion = inject(SesionService);
+  sesion = inject(SesionService);
   private router = inject(Router);
 
   salir() {

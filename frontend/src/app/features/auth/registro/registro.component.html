@@ -1,0 +1,16 @@
+<!-- Formulario de registro de nueva cuenta de usuario. -->
+<h2>Crear cuenta</h2>
+<form #f="ngForm" (ngSubmit)="enviar()">
+  <label>Nombre
+    <input name="nombre" [(ngModel)]="nombre" required>
+  </label>
+  <label>Correo
+    <input name="correo" type="email" [(ngModel)]="correo" required>
+  </label>
+  <label>Contraseña (mínimo 6 caracteres)
+    <input name="password" type="password" [(ngModel)]="password" required minlength="6">
+  </label>
+  <button type="submit" [disabled]="f.invalid">Registrarme</button>
+</form>
+@if (error()) { <p class="error">{{ error() }}</p> }
+@if (exito()) { <p class="exito">{{ exito() }}</p> }

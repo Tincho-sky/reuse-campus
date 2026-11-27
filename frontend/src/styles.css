@@ -1,13 +1,10 @@
 /*
- * Hojas de estilo globales de ReUse Campus.
- * Define el diseño de la barra de menú, tarjetas, badges de estado,
- * formularios, botones, tablas de administración y avisos de éxito/error.
+ * Hojas de estilo globales compartidas de ReUse Campus.
+ * Define tipografía base, formularios, botones, tarjetas (.tarjeta),
+ * badges de estado (.estado), filas de acción (.fila) y avisos (.error / .exito).
+ * Los estilos propios del layout raíz y de vistas puntuales viven en sus .css respectivos.
  */
 body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7f6; color: #1f2933; }
-.menu { display: flex; gap: 1rem; align-items: center; padding: .8rem 1.5rem; background: #1b5e4a; color: #fff; }
-.menu a { color: #fff; text-decoration: none; }
-.menu a:hover { text-decoration: underline; }
-.contenido { max-width: 720px; margin: 1.5rem auto; padding: 0 1rem; }
 form { display: grid; gap: .8rem; }
 label { display: grid; gap: .25rem; font-weight: 600; }
 input, textarea, select { padding: .5rem; border: 1px solid #b6c2bd; border-radius: 6px; font: inherit; }
@@ -18,14 +15,8 @@ button:disabled { background: #9aa8a3; cursor: not-allowed; }
 .estado { float: right; font-size: .75rem; padding: .15rem .5rem; border-radius: 999px; background: #d9efe6; }
 .error { background: #fde8e8; color: #9b1c1c; padding: .6rem; border-radius: 6px; }
 .exito { background: #def7ec; color: #03543f; padding: .6rem; border-radius: 6px; }
-.menu { flex-wrap: wrap; }
-.menu .espacio { flex: 1; }
-.menu button.secundario { padding: .3rem .7rem; }
 .fila { display: flex; gap: .5rem; align-items: center; margin-top: .6rem; flex-wrap: wrap; }
 .fila input { flex: 1; min-width: 200px; }
 a.boton { padding: .6rem 1rem; border-radius: 6px; text-decoration: none; background: #1b5e4a; color: #fff; }
 button.secundario, a.boton.secundario { background: #e3ebe7; color: #1b5e4a; }
 button.peligro { background: #b42318; color: #fff; }
-.solicitud { display: flex; gap: .5rem; align-items: center; justify-content: space-between; padding: .5rem; margin-top: .5rem; background: #f0f4f2; border-radius: 6px; flex-wrap: wrap; }
-.tabla { width: 100%; border-collapse: collapse; background: #fff; }
-.tabla th, .tabla td { text-align: left; padding: .5rem; border-bottom: 1px solid #dde3e0; }

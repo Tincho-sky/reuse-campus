@@ -1,0 +1,12 @@
+/* Estilos específicos del panel "Mis publicaciones" (tarjeta de solicitud recibida). */
+.solicitud {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem;
+  margin-top: .5rem;
+  background: #f0f4f2;
+  border-radius: 6px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,18 @@
+<!-- Lista de solicitudes realizadas por el usuario con opción de cancelar si está PENDIENTE. -->
+<h2>Mis solicitudes</h2>
+@if (aviso()) { <p class="exito">{{ aviso() }}</p> }
+@if (error()) { <p class="error">{{ error() }}</p> }
+@for (s of solicitudes(); track s.id) {
+  <article class="tarjeta">
+    <span class="estado">{{ s.estado }}</span>
+    <h3>{{ s.publicacion_titulo }}</h3>
+    <small>Publicación: {{ s.publicacion_estado }} · Mensaje: {{ s.mensaje || 'sin mensaje' }}</small>
+    @if (s.estado === 'PENDIENTE') {
+      <div class="fila">
+        <button class="peligro" (click)="cancelar(s.id)">Cancelar solicitud</button>
+      </div>
+    }
+  </article>
+} @empty {
+  <p>Aún no has hecho solicitudes.</p>
+}

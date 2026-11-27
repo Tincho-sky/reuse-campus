@@ -1,0 +1,25 @@
+<!-- Listado de entregas donde participa el usuario, con confirmación para el propietario. -->
+<h2>Mis entregas</h2>
+@if (aviso()) { <p class="exito">{{ aviso() }}</p> }
+@if (error()) { <p class="error">{{ error() }}</p> }
+@for (e of entregas(); track e.id) {
+  <article class="tarjeta">
+    <span class="estado">{{ e.estado }}</span>
+    <h3>{{ e.publicacion_titulo }}</h3>
+    <small>Propietario: {{ e.propietario }} · Receptor: {{ e.receptor }}</small>
+    @if (e.fecha_entrega) {
+      <p><small>Entregado el {{ e.fecha_entrega | date: 'short' }}</small></p>
+    }
+    @if (e.estado === 'PENDIENTE') {
+      @if (e.propietario_id === sesion.usuario()?.id) {
+        <div class="fila">
+          <button (click)="completar(e.id)">Confirmar entrega</button>
+        </div>
+      } @else {
+        <p><small>Esperando que el propietario confirme la entrega.</small></p>
+      }
+    }
+  </article>
+} @empty {
+  <p>Aún no tienes entregas.</p>
+}

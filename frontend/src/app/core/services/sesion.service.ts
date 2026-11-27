@@ -3,7 +3,7 @@
  * Expone usuario, estaLogueado, esAdmin y el token JWT; persiste e invalida la sesión.
  */
 import { Injectable, computed, signal } from '@angular/core';
-import { Usuario } from './modelos';
+import { Usuario } from '../models/usuario.model';
 
 @Injectable({ providedIn: 'root' })
 export class SesionService {

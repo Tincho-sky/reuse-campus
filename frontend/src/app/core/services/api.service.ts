@@ -4,7 +4,7 @@
  */
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Entrega, LoginRespuesta, Publicacion, Solicitud, Usuario } from './modelos';
+import { Entrega, LoginRespuesta, Publicacion, Solicitud, Usuario } from '../models';
 
 const API = 'http://localhost:3000/api';
 
